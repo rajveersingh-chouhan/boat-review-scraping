@@ -1,0 +1,34 @@
+FINAL MASTER DATASET - QUALITY REPORT
+==================================================
+Records before deduplication: 31
+Duplicate records removed: 0
+Final unique records: 31
+
+PRODUCT-WISE COUNT
+boAt Stone 350: 16
+boAt Rockerz 450: 9
+boAt Airdopes 141: 6
+
+SOURCE-WISE COUNT
+boAt Official Website: 18
+Flipkart: 13
+
+MISSING VALUES
+Product: 0
+Source: 0
+Reviewer: 13
+Review_Title: 3
+Review_Text: 1
+Review_Date: 0
+Star_Rating: 10
+Verified_Purchase: 0
+Review_ID: 13
+Product_Variant: 21
+Parsed_Date: 0
+
+DATASET LIMITATIONS
+- Only reviews available in the downloaded HTML were extracted.
+- Some review fields were unavailable on the source websites.
+- Duplicate checking uses product, title, text and date.
+- This dataset does not represent every review on either website.
+- Historical reviews are not classified as 2026 reviews.
