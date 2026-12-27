@@ -1,4 +1,6 @@
-requests
+﻿requests
 beautifulsoup4
 pandas
 python-dateutil
+vaderSentiment
+openpyxl

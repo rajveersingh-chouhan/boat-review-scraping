@@ -1,22 +1,59 @@
-
-# Python virtual environment
+﻿# Python cache and environments
+__pycache__/
+*.py[cod]
 venv/
 .venv/
 
-# Python cache
-__pycache__/
-*.py[cod]
-
-# Environment variables and secrets
+# Secrets and local configuration
 .env
 .env.*
-
-# IDE files
 .vscode/
 
-# Operating system files
+# Raw downloaded files
+data/*.html
+data/*_raw.txt
+
+# Intermediate datasets and backups
+data/*backup*
+data/*before*
+data/*candidate.csv
+data/*quality*
+data/*audit*
+data/*parsed*
+data/*unmatched*
+data/amazon_reviews*
+data/boat_all_products_reviews.csv
+data/boat_rockerz_450_latest_reviews.csv
+data/flipkart_*
+data/historical_reviews.csv
+data/individual_reviews.csv
+data/reviews_2026.csv
+
+# Keep only the approved public dashboard datasets
+!data/public_master_reviews.csv
+!data/absa_results_v5_candidate.csv
+!data/absa_summary_v5_candidate.csv
+
+# OS files
 .DS_Store
 Thumbs.db
 
-# Downloaded raw HTML files
-data/*.html
+# Exclude all Excel files from public repository
+data/*.xlsx
+
+# Exclude older master datasets
+data/final_master_reviews.csv
+data/final_master_reviews_with_amazon.csv
+
+# Old analysis versions and backups
+absa_analysis.py
+absa_analysis_v3.py
+absa_analysis_v4.py
+absa_analysis_v5_pre_audit_backup.py
+audit_aspects_before_*.py
+
+# Previous dashboard versions
+dashboard_before_*.html
+
+# Old documentation
+DASHBOARD_README.md
