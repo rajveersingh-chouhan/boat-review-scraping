@@ -10,30 +10,368 @@
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <style>
-    :root{--bg:#f4f6fa;--panel:#fff;--ink:#182230;--muted:#718096;--line:#e8edf3;--navy:#111c32;--blue:#4776e6;--cyan:#25b8c7;--orange:#f59e0b;--purple:#8b5cf6;--green:#16a37a;--shadow:0 8px 28px rgba(27,43,65,.055)}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}
-    .shell{max-width:1440px;margin:auto;padding:30px 34px 48px}
-    header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:28px}
-    .brand{display:flex;align-items:center;gap:13px}.logo{width:44px;height:44px;border-radius:14px;background:var(--navy);display:grid;place-items:center;color:#fff;font:800 18px Manrope}.eyebrow{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:var(--muted);font-weight:700}.brand h1{font:800 22px Manrope;margin:3px 0 0;letter-spacing:-.6px}
-    .header-right{display:flex;align-items:center;gap:12px}.source-pill,.status{font-size:12px;font-weight:700;padding:9px 12px;border-radius:30px;background:#eaf0ff;color:#345fc5}.status{background:#e7f7f1;color:#16805f}
-    .intro{display:flex;justify-content:space-between;align-items:end;margin:0 0 18px}.intro h2{font:800 26px Manrope;margin:0 0 6px;letter-spacing:-.8px}.intro p{color:var(--muted);margin:0;font-size:13px}
-    .filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
-    select,input{font:500 13px "DM Sans";color:var(--ink);background:#fbfcfe;border:1px solid var(--line);border-radius:9px;padding:10px 12px;outline:none}
-    select:focus,input:focus{border-color:#91aaf0;box-shadow:0 0 0 3px #4776e61a}.search{flex:1;min-width:200px}
-    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:17px}.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 19px;box-shadow:var(--shadow);min-height:126px}.kpi-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:600}.kpi-icon{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#edf2ff;color:var(--blue);font-size:15px}.kpi-value{font:800 29px Manrope;margin:12px 0 3px;letter-spacing:-1px}.kpi-note{font-size:11px;color:var(--muted)}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:17px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px 20px;box-shadow:var(--shadow);min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:start;margin-bottom:15px}.panel h3{font:700 14px Manrope;margin:0}.panel-sub{font-size:11px;color:var(--muted);margin-top:4px}.chart-wrap{height:245px;position:relative}
-    .table-panel{padding:0;overflow:hidden}.table-head{padding:19px 20px 14px;display:flex;justify-content:space-between;align-items:center}.table-wrap{overflow:auto;max-height:470px}table{border-collapse:collapse;width:100%;min-width:850px}th{position:sticky;top:0;background:#f8fafd;color:#718096;text-transform:uppercase;letter-spacing:.7px;font-size:10px;text-align:left;padding:12px 15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}td{font-size:12px;padding:13px 15px;border-bottom:1px solid #eef1f5;vertical-align:top}tbody tr:hover{background:#fafcff}.product{font-weight:700}.review-title{font-weight:700;margin-bottom:4px}.review-text{color:#687588;max-width:420px;line-height:1.5}.rating{font-weight:700;color:#b7791f}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#eef3ff;color:#4566b1;font-size:10px;font-weight:700}.muted{color:#9aa5b4}.table-foot{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;color:var(--muted);font-size:11px}.pager{display:flex;gap:7px}.pager button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 10px;cursor:pointer;color:var(--ink)}.pager button:disabled{opacity:.35;cursor:not-allowed}
-    .notice{margin-top:15px;background:#fff9eb;border:1px solid #f6e4b7;border-radius:12px;padding:12px 15px;color:#8b671b;font-size:11px;line-height:1.55}.footer{display:flex;justify-content:space-between;gap:12px;color:#99a3b2;font-size:10px;margin-top:20px}
-    .loading{padding:35px;text-align:center;color:var(--muted);font-size:13px}.error{color:#b42318}
-    @media(max-width:900px){.shell{padding:22px 18px}.kpis{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:600px){.shell{padding:17px 12px}.header-right{display:none}.intro h2{font-size:21px}.grid{grid-template-columns:1fr}.kpis{gap:9px}.kpi{padding:14px;min-height:115px}.kpi-value{font-size:24px}.chart-wrap{height:220px}.footer{flex-direction:column}}
-  </style>
+:root {
+  --bg: #080e1b;
+  --panel: #111b2d;
+  --panel-2: #162238;
+  --ink: #e8eef8;
+  --muted: #8c9bb2;
+  --line: #26354c;
+  --blue: #638cff;
+  --cyan: #36d6df;
+  --orange: #f5b75e;
+  --purple: #ad8cff;
+  --green: #35c99a;
+  --red: #f07883;
+  --shadow: 0 12px 35px rgba(0,0,0,.20);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(69,112,220,.13), transparent 34%),
+    radial-gradient(ellipse at 90% 12%, rgba(35,190,205,.08), transparent 30%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+}
+
+.shell {
+  max-width: 1480px;
+  margin: auto;
+  padding: 32px 36px 48px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 38px;
+}
+
+.brand { display: flex; align-items: center; gap: 14px; }
+
+.logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #638cff, #36d6df);
+  display: grid;
+  place-items: center;
+  color: #07101f;
+  font: 800 21px Manrope;
+  box-shadow: 0 5px 22px rgba(99,140,255,.25);
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.brand h1 {
+  font: 800 23px Manrope;
+  margin: 4px 0 0;
+  letter-spacing: -.7px;
+}
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+
+.source-pill, .status {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 9px 13px;
+  border-radius: 30px;
+  background: #1b2b48;
+  color: #a9c0ff;
+  border: 1px solid #30476d;
+}
+
+.status {
+  background: rgba(53,201,154,.10);
+  color: #58d9ae;
+  border-color: rgba(53,201,154,.24);
+}
+
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin: 0 0 20px;
+}
+
+.intro h2 {
+  font: 800 25px Manrope;
+  margin: 0 0 7px;
+  letter-spacing: -.7px;
+}
+
+.intro p { color: var(--muted); margin: 0; font-size: 12px; }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin: 0 0 20px;
+  padding: 16px;
+  background: rgba(17,27,45,.92);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+}
+
+select, input {
+  font: 500 12px "DM Sans";
+  color: var(--ink);
+  background: #0c1627;
+  border: 1px solid #2b3b53;
+  border-radius: 9px;
+  padding: 11px 13px;
+  outline: none;
+}
+
+select:focus, input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(99,140,255,.14);
+}
+
+select option { background: #111b2d; color: var(--ink); }
+.search { flex: 1; min-width: 220px; }
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+  margin-bottom: 19px;
+}
+
+.kpi {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #152239, #101a2c);
+  border: 1px solid #293a54;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  min-height: 128px;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.kpi:hover {
+  transform: translateY(-3px);
+  border-color: #5275b7;
+}
+
+.kpi::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  right: -38px;
+  top: -45px;
+  background: rgba(99,140,255,.07);
+}
+
+.kpi-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #9cabc0;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.kpi-value {
+  font: 800 30px Manrope;
+  margin: 15px 0 4px;
+  letter-spacing: -1px;
+  color: #f2f6ff;
+}
+
+.kpi-note { font-size: 10px; color: #7f91aa; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.panel {
+  background: linear-gradient(145deg, #121e32, #101a2b);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 18px;
+}
+
+.panel h3 { font: 700 13px Manrope; margin: 0; color: #e5edfa; }
+.panel-sub { font-size: 10px; color: #8293aa; margin-top: 5px; }
+.chart-wrap { height: 245px; position: relative; }
+
+.table-panel { padding: 0; overflow: hidden; }
+
+.table-head {
+  padding: 20px 21px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.table-wrap { overflow: auto; max-height: 470px; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 850px;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #1a2940;
+  color: #9eafc7;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  font-size: 9px;
+  text-align: left;
+  padding: 13px 15px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid #30415a;
+}
+
+td {
+  font-size: 11px;
+  color: #cbd6e6;
+  padding: 14px 15px;
+  border-bottom: 1px solid #202e43;
+  vertical-align: top;
+}
+
+tbody tr { transition: background .15s ease; }
+tbody tr:hover { background: #1a2940; }
+
+.product { font-weight: 700; color: #e5edfa; }
+
+.review-title {
+  font-weight: 700;
+  color: #e1eafa;
+  margin-bottom: 5px;
+}
+
+.review-text {
+  color: #9aabc1;
+  max-width: 420px;
+  line-height: 1.6;
+}
+
+.rating { font-weight: 700; color: #f5bd68; }
+
+.tag {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #20324e;
+  color: #a9c0ff;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.muted { color: #74849a; }
+
+.table-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  color: #8798af;
+  font-size: 10px;
+}
+
+.pager { display: flex; gap: 7px; }
+
+.pager button {
+  border: 1px solid #30415a;
+  background: #17243a;
+  border-radius: 7px;
+  padding: 7px 11px;
+  cursor: pointer;
+  color: #cbd6e6;
+  font: 500 10px "DM Sans";
+}
+
+.pager button:hover:not(:disabled) {
+  background: #263b5d;
+  border-color: #5275b7;
+}
+
+.pager button:disabled { opacity: .35; cursor: not-allowed; }
+
+.notice {
+  margin-top: 17px;
+  background: rgba(245,183,94,.07);
+  border: 1px solid rgba(245,183,94,.22);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: #d7b77f;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #697b94;
+  font-size: 10px;
+  margin-top: 22px;
+}
+
+.loading { padding: 35px; text-align: center; color: var(--muted); font-size: 12px; }
+.error { color: #ff8991; }
+
+@media(max-width:900px) {
+  .shell { padding: 22px 18px; }
+  .kpis { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:600px) {
+  .shell { padding: 17px 12px; }
+  .header-right { display: none; }
+  .brand h1 { font-size: 19px; }
+  .intro h2 { font-size: 21px; }
+  .grid { grid-template-columns: 1fr; }
+  .kpis { gap: 9px; }
+  .kpi { padding: 14px; min-height: 112px; }
+  .kpi-value { font-size: 24px; }
+  .chart-wrap { height: 220px; }
+  .footer { flex-direction: column; }
+  .table-head { align-items: flex-start; }
+}
+</style>
 </head>
 <body>
 <div class="shell">
   <header>
     <div class="brand"><div class="logo">b</div><div><div class="eyebrow">Customer voice intelligence</div><h1>boAt Reviews Analytics</h1></div></div>
-    <div class="header-right"><span class="source-pill">3 DATA SOURCES</span><span class="status">â— Dataset loaded</span></div>
+    <div class="header-right"><span class="source-pill">3 DATA SOURCES</span><span class="status">Dataset loaded</span></div>
   </header>
   <section class="intro"><div><h2>Review performance overview</h2><p>Product feedback across Amazon, Flipkart and boAt Official Website</p></div></section>
   <section class="filters">
@@ -43,10 +381,10 @@
     <input id="searchInput" class="search" type="search" placeholder="Search review title, text or reviewer..." />
   </section>
   <section class="kpis">
-    <article class="kpi"><div class="kpi-top"><span>Total review records</span><span class="kpi-icon">â–¤</span></div><div class="kpi-value" id="totalReviews">â€”</div><div class="kpi-note">Records matching current filters</div></article>
-    <article class="kpi"><div class="kpi-top"><span>Average rating</span><span class="kpi-icon">â˜…</span></div><div class="kpi-value" id="avgRating">â€”</div><div class="kpi-note" id="ratingCoverage">Available ratings only</div></article>
-    <article class="kpi"><div class="kpi-top"><span>Products covered</span><span class="kpi-icon">â—ˆ</span></div><div class="kpi-value" id="productCount">â€”</div><div class="kpi-note">Distinct product names</div></article>
-    <article class="kpi"><div class="kpi-top"><span>Data sources</span><span class="kpi-icon">âŒ</span></div><div class="kpi-value" id="sourceCount">â€”</div><div class="kpi-note">Distinct review platforms</div></article>
+    <article class="kpi"><div class="kpi-top"><span>Total review records</span></div><div class="kpi-value" id="totalReviews">â€”</div><div class="kpi-note">Records matching current filters</div></article>
+    <article class="kpi"><div class="kpi-top"><span>Average rating</span></div><div class="kpi-value" id="avgRating">â€”</div><div class="kpi-note" id="ratingCoverage">Available ratings only</div></article>
+    <article class="kpi"><div class="kpi-top"><span>Products covered</span></div><div class="kpi-value" id="productCount">â€”</div><div class="kpi-note">Distinct product names</div></article>
+    <article class="kpi"><div class="kpi-top"><span>Data sources</span></div><div class="kpi-value" id="sourceCount">â€”</div><div class="kpi-note">Distinct review platforms</div></article>
   </section>
   <section class="grid">
     <article class="panel"><div class="panel-head"><div><h3>Reviews by product</h3><div class="panel-sub">Number of extracted review records</div></div></div><div class="chart-wrap"><canvas id="productChart"></canvas></div></article>
@@ -56,10 +394,10 @@
   </section>
   <section class="intro"><div><h2>Aspect-Based Sentiment Analysis</h2><p>Customer opinions across 16 product aspects · ABSA V5</p></div></section>
   <section class="kpis">
-    <article class="kpi"><div class="kpi-top"><span>Aspect-review records</span><span class="kpi-icon">A</span></div><div class="kpi-value" id="absaRecords">—</div><div class="kpi-note">Total analyzed aspect records</div></article>
-    <article class="kpi"><div class="kpi-top"><span>Unique analyzed reviews</span><span class="kpi-icon">U</span></div><div class="kpi-value" id="absaUniqueReviews">—</div><div class="kpi-note">Distinct Review_ID values</div></article>
-    <article class="kpi"><div class="kpi-top"><span>Positive aspects</span><span class="kpi-icon">+</span></div><div class="kpi-value" id="absaPositive">—</div><div class="kpi-note">Positive aspect-level feedback</div></article>
-    <article class="kpi"><div class="kpi-top"><span>Negative aspects</span><span class="kpi-icon">−</span></div><div class="kpi-value" id="absaNegative">—</div><div class="kpi-note">Negative aspect-level feedback</div></article>
+    <article class="kpi"><div class="kpi-top"><span>Aspect-review records</span></div><div class="kpi-value" id="absaRecords">—</div><div class="kpi-note">Total analyzed aspect records</div></article>
+    <article class="kpi"><div class="kpi-top"><span>Unique analyzed reviews</span></div><div class="kpi-value" id="absaUniqueReviews">—</div><div class="kpi-note">Distinct Review_ID values</div></article>
+    <article class="kpi"><div class="kpi-top"><span>Positive aspects</span></div><div class="kpi-value" id="absaPositive">—</div><div class="kpi-note">Positive aspect-level feedback</div></article>
+    <article class="kpi"><div class="kpi-top"><span>Negative aspects</span></div><div class="kpi-value" id="absaNegative">—</div><div class="kpi-note">Negative aspect-level feedback</div></article>
   </section>
   <section class="grid">
     <article class="panel"><div class="panel-head"><div><h3>Overall sentiment distribution</h3><div class="panel-sub">Positive, Negative, Neutral and Mixed</div></div></div><div class="chart-wrap"><canvas id="sentimentChart"></canvas></div></article>
@@ -68,13 +406,76 @@
   </section>
   <section class="panel table-panel" style="margin-bottom:17px">
     <div class="table-head"><div><h3>Aspect-level review explorer</h3><div class="panel-sub">Review context, identified aspect and its sentiment classification</div></div><span class="tag" id="absaTableCount">0 aspect records</span></div>
-    <div class="table-wrap"><table style="min-width:1050px"><thead><tr><th>Product</th><th>Aspect</th><th>Aspect Context</th><th>Sentiment</th><th>Score</th><th>Method</th></tr></thead><tbody id="absaRows"><tr><td colspan="6" class="loading">Loading ABSA dataset...</td></tr></tbody></table></div>
+    <div class="table-wrap"><table style="min-width:1050px"><thead><tr><th>Product</th><th>Aspect</th><th>Aspect Context</th><th>Sentiment</th></tr></thead><tbody id="absaRows"><tr><td colspan="4" class="loading">Loading ABSA dataset...</td></tr></tbody></table></div>
     <div class="table-foot"><span id="absaPageInfo">—</span><div class="pager"><button id="absaPrevBtn" disabled>Previous</button><button id="absaNextBtn" disabled>Next</button></div></div>
   </section>
   <section class="panel table-panel">
     <div class="table-head"><div><h3>Customer reviews</h3><div class="panel-sub">Search and filter the extracted review records</div></div><span class="tag" id="tableCount">0 records</span></div>
-    <div class="table-wrap"><table><thead><tr><th>Product</th><th>Source</th><th>Review</th><th>Rating</th><th>Date</th><th>Verified</th></tr></thead><tbody id="reviewRows"><tr><td colspan="6" class="loading">Loading dataset...</td></tr></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>Product</th><th>Source</th><th>Review</th><th>Rating</th><th>Date</th></tr></thead><tbody id="reviewRows"><tr><td colspan="5" class="loading">Loading dataset...</td></tr></tbody></table></div>
     <div class="table-foot"><span id="pageInfo">â€”</span><div class="pager"><button id="prevBtn" disabled>Previous</button><button id="nextBtn" disabled>Next</button></div></div>
+  </section>
+  <section class="intro">
+    <div>
+      <h2>Business Insights & Recommendations</h2>
+      <p>Priority-based improvement opportunities identified from customer review feedback</p>
+<p class="panel-sub">Note: Negative feedback counts represent aspect-level records across the full dataset, independent of dashboard filters. A single review may contribute to multiple aspects. These counts are not unique-review counts or verified defect rates.</p>
+    </div>
+  </section>
+
+  <section class="grid" style="margin-bottom:17px">
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>01. Improve Product Reliability</h3>
+          <span class="tag">HIGH PRIORITY</span>
+        </div>
+      </div>
+      <p class="panel-sub">Negative aspect records: <span id="reliabilityCount">Calculating...</span>.</p>
+      <p><strong>Negative feedback signals across the dataset</strong></p>
+      <ul>
+        <li>Rockerz 450: ear pads, headband and plastic durability complaints.</li>
+        <li>Stone 350: charging port, power button and product failure complaints.</li>
+        <li>Airdopes 141: charging case and battery-related complaints.</li>
+      </ul>
+      <p><strong>Recommended action</strong></p>
+      <p>Strengthen component durability testing, charging-cycle testing and pre-dispatch quality checks.</p>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>02. Strengthen After-Sales Service</h3>
+          <span class="tag">HIGH PRIORITY</span>
+        </div>
+      </div>
+      <p class="panel-sub">Negative aspect records: <span id="serviceCount">Calculating...</span>.</p>
+      <p><strong>Negative feedback signals across the dataset</strong></p>
+      <ul>
+        <li>Stone 350: repeated replacement and defective replacement complaints.</li>
+        <li>Customers report difficulty accessing return or refund options.</li>
+        <li>Repair and replacement support is also mentioned negatively.</li>
+      </ul>
+      <p><strong>Recommended action</strong></p>
+      <p>Improve replacement quality checks, track resolution time and provide clearer return and refund communication.</p>
+    </article>
+
+    <article class="panel" style="grid-column:1/-1">
+      <div class="panel-head">
+        <div>
+          <h3>03. Improve Audio Consistency</h3>
+          <span class="tag">MEDIUM PRIORITY</span>
+        </div>
+      </div>
+      <p class="panel-sub">Negative aspect records: <span id="audioCount">Calculating...</span>.</p>
+      <p><strong>Negative feedback signals across the dataset</strong></p>
+      <ul>
+        <li>Rockerz 450: complaints about weak bass, poor sound and audio experience.</li>
+        <li>Stone 350: low volume, distorted sound and speaker-related complaints.</li>
+        <li>Airdopes 141: reports of reduced sound quality after extended use.</li>
+      </ul>
+      <p><strong>Recommended action</strong></p>
+      <p>Review audio tuning, test speaker performance at different volume levels and evaluate sound consistency after extended usage.</p>
+    </article>
   </section>
   <div class="notice"><strong>Data quality note:</strong> This dashboard represents individual review records extracted from the downloaded HTML pages, not every review on the source websites. Some source fields are unavailable. Average rating uses only records with a valid star rating; missing ratings are not treated as zero.</div>
   <div class="footer"><span>boAt Product Review Scraping Project</span><span>Source: public_master_reviews.csv ? Local dataset</span></div>
@@ -87,7 +488,72 @@ const validRating=r=>{const n=Number(r);return clean(r)!==""&&Number.isFinite(n)
 function uniqueVals(rows,key){return [...new Set(rows.map(r=>clean(r[key])).filter(Boolean))].sort()}
 function fillSelect(id,values){const el=$(id);values.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;el.appendChild(o)})}
 function groupCount(rows,key){const m={};rows.forEach(r=>{const k=clean(r[key])||"Unknown";m[k]=(m[k]||0)+1});return m}
-function chart(id,type,labels,data,label,colors){if(charts[id])charts[id].destroy();charts[id]=new Chart($(id),{type,data:{labels,datasets:[{label,data,backgroundColor:colors,borderColor:type==="line"?"#4776e6":colors,borderWidth:type==="line"?2:0,borderRadius:type==="bar"?6:0,tension:.35,fill:false,pointRadius:type==="line"?3:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:type==="doughnut",position:"bottom",labels:{boxWidth:9,usePointStyle:true,font:{size:10}}}},scales:type==="doughnut"?{}:{x:{grid:{display:false},ticks:{font:{size:10},maxRotation:25}},y:{beginAtZero:true,grid:{color:"#edf1f6"},ticks:{precision:0,font:{size:10}}}}}})}
+function chart(id,type,labels,data,label,colors){
+ if(charts[id]) charts[id].destroy();
+
+ charts[id]=new Chart($(id),{
+  type,
+  data:{
+   labels,
+   datasets:[{
+    label,
+    data,
+    backgroundColor:colors,
+    borderColor:type==="line"?"#638cff":colors,
+    borderWidth:type==="line"?2:0,
+    borderRadius:type==="bar"?6:0,
+    tension:.35,
+    fill:false,
+    pointRadius:type==="line"?3:0,
+    pointBackgroundColor:"#638cff"
+   }]
+  },
+  options:{
+   responsive:true,
+   maintainAspectRatio:false,
+   plugins:{
+    legend:{
+     display:type==="doughnut",
+     position:"bottom",
+     labels:{
+      color:"#a9b8cc",
+      boxWidth:9,
+      usePointStyle:true,
+      padding:16,
+      font:{size:10}
+     }
+    },
+    tooltip:{
+     backgroundColor:"#17243a",
+     titleColor:"#f2f6ff",
+     bodyColor:"#cbd6e6",
+     borderColor:"#30415a",
+     borderWidth:1,
+     padding:11
+    }
+   },
+   scales:type==="doughnut"?{}:{
+    x:{
+     grid:{display:false},
+     ticks:{
+      color:"#91a2ba",
+      font:{size:10},
+      maxRotation:25
+     }
+    },
+    y:{
+     beginAtZero:true,
+     grid:{color:"rgba(145,162,186,.12)"},
+     ticks:{
+      color:"#91a2ba",
+      precision:0,
+      font:{size:10}
+     }
+    }
+   }
+  }
+ });
+}
 function render(){
  const rows=filteredRows; $("totalReviews").textContent=rows.length.toLocaleString();
  const rated=rows.map(r=>validRating(r.Star_Rating)).filter(v=>v!==null);
@@ -103,9 +569,9 @@ function render(){
 }
 function renderTable(){
  const start=(page-1)*pageSize, rows=filteredRows.slice(start,start+pageSize), body=$("reviewRows");body.innerHTML="";
- if(!rows.length){body.innerHTML='<tr><td colspan="6" class="loading">No matching records found.</td></tr>'}
- rows.forEach(r=>{const tr=document.createElement("tr");const title=clean(r.Review_Title)||"Untitled review";const txt=clean(r.Review_Text)||"No review text available";const rating=validRating(r.Star_Rating);const date=(clean(r.Parsed_Date)||clean(r.Review_Date)).slice(0,10)||"â€”";const verified=clean(r.Verified_Purchase).toLowerCase();const verifiedText=["true","1","yes"].includes(verified)?"Yes":["false","0","no"].includes(verified)?"No":"N/A";
- [clean(r.Product)||"Unknown",clean(r.Source)||"Unknown", "",rating===null?"N/A":rating.toFixed(1)+" â˜…",date,verifiedText].forEach((v,i)=>{const td=document.createElement("td");if(i===0){td.className="product";td.textContent=v}else if(i===2){const t=document.createElement("div");t.className="review-title";t.textContent=title;const p=document.createElement("div");p.className="review-text";p.textContent=txt;td.append(t,p)}else{td.textContent=v;if(i===3&&rating!==null)td.className="rating";if(v==="N/A")td.classList.add("muted")}tr.appendChild(td)});body.appendChild(tr)});
+ if(!rows.length){body.innerHTML='<tr><td colspan="5" class="loading">No matching records found.</td></tr>'}
+ rows.forEach(r=>{const tr=document.createElement("tr");const title=clean(r.Review_Title)||"Untitled review";const txt=clean(r.Review_Text)||"No review text available";const rating=validRating(r.Star_Rating);const date=(clean(r.Parsed_Date)||clean(r.Review_Date)).slice(0,10)||"â€”";
+ [clean(r.Product)||"Unknown",clean(r.Source)||"Unknown", "",rating===null?"N/A":rating.toFixed(1)+" Stars",date].forEach((v,i)=>{const td=document.createElement("td");if(i===0){td.className="product";td.textContent=v}else if(i===2){const t=document.createElement("div");t.className="review-title";t.textContent=title;const p=document.createElement("div");p.className="review-text";p.textContent=txt;td.append(t,p)}else{td.textContent=v;if(i===3&&rating!==null)td.className="rating";if(v==="N/A")td.classList.add("muted")}tr.appendChild(td)});body.appendChild(tr)});
  const pages=Math.max(1,Math.ceil(filteredRows.length/pageSize));$("tableCount").textContent=filteredRows.length+" records";$("pageInfo").textContent=filteredRows.length?`Showing ${start+1}â€“${Math.min(start+pageSize,filteredRows.length)} of ${filteredRows.length}`:"0 records";$("prevBtn").disabled=page<=1;$("nextBtn").disabled=page>=pages;
 }
 function applyFilters(){const p=$("productFilter").value,s=$("sourceFilter").value,r=$("ratingFilter").value,q=$("searchInput").value.toLowerCase().trim();filteredRows=allRows.filter(row=>{if(p&&clean(row.Product)!==p)return false;if(s&&clean(row.Source)!==s)return false;const n=validRating(row.Star_Rating);if(r==="missing"&&n!==null)return false;if(r&&r!=="missing"&&String(n)!==r)return false;if(q&&!["Product","Source","Reviewer","Review_Title","Review_Text"].some(k=>clean(row[k]).toLowerCase().includes(q)))return false;return true});page=1;render();if(typeof updateAbsaFilters==="function")updateAbsaFilters()}
@@ -117,5 +583,19 @@ Papa.parse("data/public_master_reviews.csv",{download:true,header:true,skipEmpty
   <script src="absa_dashboard.js"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 

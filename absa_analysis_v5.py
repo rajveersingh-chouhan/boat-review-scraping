@@ -1,4 +1,4 @@
-import os
+﻿import os
 import re
 import pandas as pd
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
@@ -64,7 +64,7 @@ ASPECT_TERMS = {
 
 def normalize(text):
     text = str(text).lower()
-    text = text.replace("’", "'").replace("‘", "'")
+    text = text.replace("â€™", "'").replace("â€˜", "'")
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -200,6 +200,7 @@ def extract_and_classify(review, aspect, matched_terms):
 # MANUAL AUDIT OVERRIDES
 MANUAL_OVERRIDES = {
     ("AMZ-B07PR1CL3S-003", "Battery"): "Positive",
+    ("AMZ-B07PR1CL3S-003", "Product Reliability"): "Neutral",
     ("AMZ-B07PR1CL3S-003", "Comfort"): "Mixed",
     ("AMZ-B07PR1CL3S-005", "Battery"): "Mixed",
     ("AMZ-B07PR1CL3S-005", "Microphone"): "Negative",
@@ -214,6 +215,21 @@ MANUAL_OVERRIDES = {
     ("AMZ-B09N3ZNHTY-d4a8af424e64c13d", "Battery"): "Positive",
     ("AMZ-B09N3ZNHTY-d4a8af424e64c13d", "Overall Product Quality"): "Positive",
     ("AMZ-B09N3ZNHTY-cd41564f7125bf91", "Connectivity"): "Mixed",
+
+    # Manual sentiment audit - December 2026
+    ("FLIPKART-LEGACY-003", "Sound Quality"): "Positive",
+    ("AMZ-B07PR1CL3S-002", "Sound Quality"): "Positive",
+    ("AMZ-B0CJRWP3YW-013", "Sound Quality"): "Mixed",
+    ("AMZ-B0CJRWP3YW-028", "Sound Quality"): "Positive",
+    ("AMZ-B0CJRWP3YW-057", "Sound Quality"): "Positive",
+    ("AMZ-B09N3ZNHTY-e988d79c3ae6de30", "Features"): "Positive",
+    ("AMZ-B09N3ZNHTY-3ab1381eb558c613", "Sound Quality"): "Positive",
+    ("AMZ-B09N3ZNHTY-3ab1381eb558c613", "Comfort"): "Mixed",
+    ("AMZ-B09N3ZNHTY-0550b573c07291a5", "Connectivity"): "Positive",
+    ("AMZ-B07PR1CL3S-085", "Sound Quality"): "Positive",
+    ("AMZ-B09N3ZNHTY-a135226807cb6bfa", "Features"): "Positive",
+    ("AMZ-B09N3ZNHTY-e94d2cfd377cb019", "Battery"): "Positive",
+    ("AMZ-B07PR1CL3S-002", "Build Quality"): "Mixed",
 }
 
 def main():
@@ -332,3 +348,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+

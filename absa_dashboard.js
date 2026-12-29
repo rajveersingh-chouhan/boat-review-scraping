@@ -40,8 +40,8 @@ function absaCreateChart(id, type, labels, datasets, extraOptions = {}) {
                     position: "bottom",
                     labels: {
                         boxWidth: 10,
-                        usePointStyle: true,
-                        font: { size: 10 }
+                        usePointStyle: true, padding: 16, padding: 16,
+                        color: "#91a2ba", color: "#91a2ba", font: { size: 10 }
                     }
                 }
             },
@@ -50,12 +50,12 @@ function absaCreateChart(id, type, labels, datasets, extraOptions = {}) {
                     stacked: type === "bar",
                     beginAtZero: true,
                     grid: { display: false },
-                    ticks: { precision: 0, font: { size: 10 } }
+                    ticks: { precision: 0, color: "#91a2ba", color: "#91a2ba", font: { size: 10 } }
                 },
                 y: {
                     stacked: type === "bar",
-                    grid: { color: "#edf1f6" },
-                    ticks: { font: { size: 10 } }
+                    grid: { color: "rgba(145,162,186,.12)" },
+                    ticks: { color: "#91a2ba", color: "#91a2ba", font: { size: 10 } }
                 }
             },
             ...extraOptions
@@ -76,6 +76,25 @@ function updateAbsaFilters() {
     renderAbsaDashboard();
 }
 
+function updateBusinessInsightsCounts() {
+    const negativeRows = absaRows.filter(row =>
+        absaClean(row.Aspect_Sentiment).toLowerCase() === "negative"
+    );
+
+    const countAspect = aspect =>
+        negativeRows.filter(row =>
+            absaClean(row.Aspect) === aspect
+        ).length;
+
+    document.getElementById("reliabilityCount").textContent =
+        `Product Functionality: ${countAspect("Product Functionality")} | Build Quality: ${countAspect("Build Quality")} | Battery: ${countAspect("Battery")}`;
+
+    document.getElementById("serviceCount").textContent =
+        `Returns & Refunds: ${countAspect("Returns & Refunds")}`;
+
+    document.getElementById("audioCount").textContent =
+        `Sound Quality: ${countAspect("Sound Quality")}`;
+}
 function renderAbsaDashboard() {
     const rows = absaFilteredRows;
 
@@ -148,7 +167,7 @@ function renderAbsaDashboard() {
                 legend: {
                     display: true,
                     position: "bottom",
-                    labels: { boxWidth: 10, usePointStyle: true, font: { size: 10 } }
+                    labels: { boxWidth: 10, usePointStyle: true, padding: 16, padding: 16, color: "#91a2ba", color: "#91a2ba", font: { size: 10 } }
                 }
             }
         }
@@ -165,20 +184,18 @@ function renderAbsaTable() {
     body.innerHTML = "";
 
     if (!rows.length) {
-        body.innerHTML = '<tr><td colspan="6" class="loading">No matching aspect records found.</td></tr>';
+        body.innerHTML = '<tr><td colspan="4" class="loading">No matching aspect records found.</td></tr>';
     }
 
     rows.forEach(row => {
         const tr = document.createElement("tr");
 
         const values = [
-            absaClean(row.Product) || "Unknown",
-            absaClean(row.Aspect) || "Unknown",
-            absaClean(row.Aspect_Context) || "Not available",
-            absaClean(row.Aspect_Sentiment) || "Unknown",
-            absaClean(row.Aspect_Sentiment_Score) || "N/A",
-            absaClean(row.Aspect_Sentiment_Method) || "N/A"
-        ];
+    absaClean(row.Product) || "Unknown",
+    absaClean(row.Aspect) || "Unknown",
+    absaClean(row.Aspect_Context) || "Not available",
+    absaClean(row.Aspect_Sentiment) || "Unknown"
+];
 
         values.forEach((value, index) => {
             const td = document.createElement("td");
@@ -257,6 +274,7 @@ Papa.parse("data/absa_results_v5_candidate.csv", {
             absaClean(row.Aspect_Sentiment)
         );
 
+        updateBusinessInsightsCounts();
         updateAbsaFilters();
         console.log("ABSA dataset loaded:", absaRows.length, "aspect records");
     },
@@ -266,3 +284,9 @@ Papa.parse("data/absa_results_v5_candidate.csv", {
             `<tr><td colspan="6" class="loading error">Could not load ABSA CSV: ${error.message}</td></tr>`;
     }
 });
+
+
+
+
+
+
